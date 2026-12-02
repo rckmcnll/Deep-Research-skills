@@ -140,8 +140,8 @@ const M=[
 ["Google Drive","macOS","Cloud client","~/Library/Application Support/Google/DriveFS/<account-id>/","Same databases as on Windows","snippet","DriveFS Sleuth"],
 ["Dropbox","Windows","Cloud client","%LocalAppData%\\Dropbox\\info.json; instance1\\sync_history.db","Sync folder path; file actions with direction and time","verified","Plaso"],
 ["Dropbox","Windows","Cloud client","*.dbx files + HKCU\\Software\\Dropbox\\ks / ks1","config.dbx and instance.dbx are encrypted (SQLite Encryption Extension, keys DPAPI-protected in the registry); sync_history.db is plaintext","verified","dbx-keygen-windows (2012), dpapick3 (2022)"],
-["Dropbox","Both","Cloud client","nucleus.sqlite3, aggregation.dbx","Purpose in current clients is unknown","unverified","—"],
-["Box","Windows","Cloud client","%LocalAppData%\\Box\\Box\\ ; legacy %LocalAppData%\\Box Sync\\","Box Drive presence; the commonly cited sync.db / streemsfs.db names have no source","unverified","KapeFiles (collect only)"],
+["Dropbox","Both","Cloud client","nucleus.sqlite3, aggregation.dbx","nucleus.sqlite3 tracks names of local and cloud-only files; aggregation.dbx can hold a JSON snapshot of the Dropbox contents with Unix timestamps","verified","KapeFiles, SQLECmd maps"],
+["Box","Windows","Cloud client","%LocalAppData%\\Box\\Box\\ ; legacy %LocalAppData%\\Box Sync\\","Box Drive presence and Box_Streem logs; the commonly cited sync.db / streemsfs.db names have no source","unverified","KapeFiles (collect only)"],
 ["iCloud","macOS","Cloud client","~/Library/Application Support/CloudDocs/session/db/client.db, server.db","Uploaded files (client_uploads); device tables unconfirmed","snippet","mac_apt"],
 ["iCloud","macOS","Cloud client","st_flags SF_DATALESS (0x40000000)","File evicted to the cloud: metadata present, content gone","verified","stat / custom script"],
 ["iCloud","Windows","Cloud client","%UserProfile%\\iCloud Drive","Folder only; no source documents the metadata or registry keys","unverified","—"],
@@ -161,10 +161,12 @@ const M=[
 ["USB storage","Windows","Device","USBSTOR Properties {83da6326-…} 0064 / 0066 / 0067","First install, last arrival and last removal times (FILETIME)","verified","RegRipper, Plaso, Dissect"],
 ["Phones over MTP","Windows","Device","SYSTEM\\…\\Enum\\SWD\\WPDBUSENUM; SOFTWARE\\…\\Windows Portable Devices\\Devices","Phones that never appear in USBSTOR","snippet","Registry Explorer, RegRipper"],
 ["USB devices","Windows","Device","Microsoft-Windows-Partition/Diagnostic event 1006","Serial, make, model, size; volume serial number can be carved","snippet","Plaso, Hayabusa"],
-["Bluetooth devices","Windows","Device","SYSTEM\\…\\BTHPORT\\Parameters\\Devices","Paired phones, watches and headsets","unverified","RegRipper bthport"],
+["Bluetooth devices","Windows","Device","SYSTEM\\…\\BTHPORT\\Parameters\\Devices","Paired phones, watches and headsets; LastSeen and LastConnected times (FILETIME)","verified","RegRipper bthport"],
 ["Linked phone","Windows","Device","Microsoft.YourPhone_8wekyb3d8bbwe\\LocalCache\\phone.db, photos.db, settings.db","Texts from the last 30 days, 25 recent photos, contacts, installed apps (2019 schema)","snippet","KapeFiles (collect only)"],
 ["Android","Both","Device","%UserProfile%\\.android\\adbkey(.pub)","Phones authorised for USB debugging; matches adb_keys on the phone","verified","ALEAPP (phone side)"],
-["Bluetooth / Find My","macOS","Device","com.apple.Bluetooth.plist; Find My caches","Paired devices; Find My caches are encrypted from macOS 14.4","unverified","mac_apt bluetooth, iDeviceInfo"]
+["Bluetooth","macOS","Device","/Library/Preferences/com.apple.Bluetooth.plist (PairedDevices, DeviceCache); com.apple.MobileBluetooth.devices.plist","Paired phones, watches and headsets","verified","mac_apt bluetooth"],
+["Find My","macOS","Device","Find My caches","Locations of the user's other Apple devices; reportedly encrypted from macOS 14.4","unverified","—"],
+["USB volumes","Windows","Device","NTUSER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2","Volumes the user mounted, by GUID","verified","RegRipper mp2"]
 ];
 const T=[
 ["KapeFiles","Collector targets","MIT","2026-11-14","active","OneDrive, Dropbox, Google Drive, Box, MEGA, pCloud, Phone Link, iTunes backups, USB logs"],
