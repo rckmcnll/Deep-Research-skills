@@ -139,7 +139,7 @@ const M=[
 ["Google Drive","Windows","Cloud client","%LocalAppData%\\Google\\DriveFS\\<account-id>\\metadata_sqlite_db, mirror_sqlite.db","Every synced item, trashed and deleted items, shared items, other devices; map each account ID to an email","verified","DriveFS Sleuth"],
 ["Google Drive","macOS","Cloud client","~/Library/Application Support/Google/DriveFS/<account-id>/","Same databases as on Windows","snippet","DriveFS Sleuth"],
 ["Dropbox","Windows","Cloud client","%LocalAppData%\\Dropbox\\info.json; instance1\\sync_history.db","Sync folder path; file actions with direction and time","verified","Plaso"],
-["Dropbox","Windows","Cloud client","*.dbx files + HKCU\\Software\\Dropbox\\ks / ks1","Encrypted legacy databases (DPAPI); whether sync_history.db is encrypted is disputed","snippet","dbx-keygen-windows (2012), dpapick3 (2022)"],
+["Dropbox","Windows","Cloud client","*.dbx files + HKCU\\Software\\Dropbox\\ks / ks1","config.dbx and instance.dbx are encrypted (SQLite Encryption Extension, keys DPAPI-protected in the registry); sync_history.db is plaintext","verified","dbx-keygen-windows (2012), dpapick3 (2022)"],
 ["Dropbox","Both","Cloud client","nucleus.sqlite3, aggregation.dbx","Purpose in current clients is unknown","unverified","—"],
 ["Box","Windows","Cloud client","%LocalAppData%\\Box\\Box\\ ; legacy %LocalAppData%\\Box Sync\\","Box Drive presence; the commonly cited sync.db / streemsfs.db names have no source","unverified","KapeFiles (collect only)"],
 ["iCloud","macOS","Cloud client","~/Library/Application Support/CloudDocs/session/db/client.db, server.db","Uploaded files (client_uploads); device tables unconfirmed","snippet","mac_apt"],
