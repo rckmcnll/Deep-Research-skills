@@ -1,0 +1,211 @@
+<title>Cloud and Device Markers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;800&display=swap">
+<style>
+/* Layout: an evidence-locker field reference. Header with thesis, filter bar, marker register, tool register, caveats. */
+:root{
+  --bg:#f3f5f4; --panel:#ffffff; --fg:#17211d; --muted:#5b6762; --line:#d5ddd9;
+  --accent:#0f6b5a; --accent-soft:#dcefe9;
+  --ok:#1d7a3e; --ok-bg:#e2f3e7; --warn:#9a6200; --warn-bg:#fbefd6; --bad:#a3352a; --bad-bg:#f8e1de;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --panel:#16201c; --fg:#e3ebe7; --muted:#97a6a0; --line:#2a3833;
+  --accent:#4fc2a8; --accent-soft:#18332c;
+  --ok:#6fd393; --ok-bg:#163222; --warn:#f0bd5c; --warn-bg:#352a12; --bad:#f08c80; --bad-bg:#3a1c19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --panel:#16201c; --fg:#e3ebe7; --muted:#97a6a0; --line:#2a3833;
+  --accent:#4fc2a8; --accent-soft:#18332c;
+  --ok:#6fd393; --ok-bg:#163222; --warn:#f0bd5c; --warn-bg:#352a12; --bad:#f08c80; --bad-bg:#3a1c19; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4.5vw,44px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+h2{font-size:22px;font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:grid;gap:14px}
+header p{max-width:68ch;margin:0;color:var(--muted)}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.layer{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:4px;min-width:0}
+.layer b{font-family:var(--display);font-size:15px}
+.layer span{color:var(--muted);font-size:13.5px}
+section{display:grid;gap:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar label{font-size:12px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.chip{font:500 13px var(--body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=search]{font:14px var(--body);padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);min-width:0;flex:1 1 220px;max-width:360px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+code{font-family:var(--mono);font-size:12.5px;background:var(--accent-soft);padding:1px 5px;border-radius:3px;word-break:break-word}
+.pill{display:inline-block;font:500 11.5px var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.verified{background:var(--ok-bg);color:var(--ok)}
+.snippet{background:var(--warn-bg);color:var(--warn)}
+.unverified{background:var(--bad-bg);color:var(--bad)}
+.stale{background:var(--bad-bg);color:var(--bad)}
+.active{background:var(--ok-bg);color:var(--ok)}
+.slow{background:var(--warn-bg);color:var(--warn)}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;min-width:0}
+.note h3{margin:0 0 4px;font-size:15px;font-family:var(--display)}
+.note p{margin:0;color:var(--muted);font-size:14px}
+.empty{padding:20px;color:var(--muted)}
+td.why{color:var(--muted);font-size:13.5px}
+td{font-variant-numeric:tabular-nums}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Forensic field reference · Windows &amp; macOS images · Dec 2026</div>
+  <h1>Markers on a PC or Mac that point to cloud accounts and other devices</h1>
+  <p>On-demand sync means a disk image now holds more metadata about cloud content and less of the content itself. Use this list to find which accounts and devices to preserve. Each entry is labelled by how well its source holds up, so you can tell which ones to test on a reference image before relying on them in testimony.</p>
+  <div class="layers">
+    <div class="layer"><b>Sync-client databases</b><span>Name the account and list files that are stored only in the cloud.</span></div>
+    <div class="layer"><b>OS registrations</b><span>SyncRootManager, CloudStorage and account stores list each provider and identity.</span></div>
+    <div class="layer"><b>Browser profiles</b><span>Show services used only on the web, plus signed-in Google accounts.</span></div>
+    <div class="layer"><b>Device pairing &amp; backups</b><span>Identify phones and tablets, with IMEI, serial and connection times.</span></div>
+  </div>
+</header>
+
+<section aria-labelledby="m-h">
+  <h2 id="m-h">Marker register</h2>
+  <div class="bar" role="group" aria-label="Platform">
+    <label>Platform</label>
+    <button class="chip" data-f="os" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="os" data-v="Windows" aria-pressed="false">Windows</button>
+    <button class="chip" data-f="os" data-v="macOS" aria-pressed="false">macOS</button>
+  </div>
+  <div class="bar" role="group" aria-label="Category">
+    <label>Category</label>
+    <button class="chip" data-f="cat" data-v="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="cat" data-v="Cloud client" aria-pressed="false">Cloud client</button>
+    <button class="chip" data-f="cat" data-v="OS / account" aria-pressed="false">OS / account</button>
+    <button class="chip" data-f="cat" data-v="Browser" aria-pressed="false">Browser</button>
+    <button class="chip" data-f="cat" data-v="Device" aria-pressed="false">Device</button>
+  </div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search paths, services, fields…" aria-label="Search markers">
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="legend">
+    <span><span class="pill verified">verified</span> primary source, repo or several agreeing sources</span>
+    <span><span class="pill snippet">snippet</span> only search snippets read</span>
+    <span><span class="pill unverified">unverified</span> practitioner lore, no source found</span>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Service</th><th>OS</th><th>Marker</th><th>What it reveals</th><th>Status</th><th>Parse with</th></tr></thead>
+    <tbody id="mk"></tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="t-h">
+  <h2 id="t-h">Open-source tools</h2>
+  <p style="margin:0;color:var(--muted);max-width:70ch">Each repository was cloned on 2 Dec 2026. Dates are last-commit dates, not release dates. KAPE itself is free but closed source; its KapeFiles target definitions are MIT.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Tool</th><th>Role</th><th>License</th><th>Last commit</th><th>Covers</th></tr></thead>
+    <tbody id="tl"></tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="n-h">
+  <h2 id="n-h">What to watch for</h2>
+  <div class="notes">
+    <div class="note"><h3>Dataless files on the Mac</h3><p>Since Sonoma, iCloud Drive keeps a file's metadata but removes its content. <code>ls</code> and <code>stat</code> show it as normal. Test the <code>SF_DATALESS</code> bit (0x40000000) in <code>st_flags</code>; reading the flag does not trigger a download.</p></div>
+    <div class="note"><h3>Don't open placeholders on a live system</h3><p>Opening a cloud-only placeholder on a live machine can make the sync client download it, which changes the evidence.</p></div>
+    <div class="note"><h3>Phones skip USBSTOR</h3><p>Phones connected by MTP/PTP appear under <code>SWD\WPDBUSENUM</code> and <code>Windows Portable Devices</code>, not under USBSTOR.</p></div>
+    <div class="note"><h3>Pairing records are weaker</h3><p>ElcomSoft reports that iOS 26.4 turns on Stolen Device Protection by default and that pairing records expire. These are vendor claims, so expect a pairing record to be less useful for acquisition than older guidance says.</p></div>
+    <div class="note"><h3>Preserve early</h3><p>Under 18 U.S.C. § 2703(f), providers keep preserved records for 90 days, plus another 90 on a renewed request, until legal process arrives. Send preservation requests as soon as you identify an account.</p></div>
+    <div class="note"><h3>Tool gaps</h3><p>No maintained open-source tool decrypts Dropbox databases or parses Box Drive, iCloud for Windows or Phone Link data. KapeFiles and UAC can still collect them.</p></div>
+  </div>
+</section>
+</div>
+
+<script>
+const M=[
+["OneDrive","Windows","Cloud client","%LocalAppData%\\Microsoft\\OneDrive\\settings\\Personal | Business1-9; <UserCid>.dat","Full folder tree, including cloud-only items (legacy .dat format)","verified","OneDriveExplorer"],
+["OneDrive","Windows","Cloud client","SyncEngineDatabase.db → od_GraphMetadata_Records, od_HydrationData","Who created and last modified each file; first download time (schema v21+)","verified","OneDriveExplorer"],
+["OneDrive","Windows","Cloud client","OneDrive\\logs\\*.odl / .odlgz / .aold","Sync activity; needs ObfuscationStringMap.txt or general.keystore to decode","verified","OneDriveExplorer, ydkhatri/OneDrive, Plaso"],
+["OneDrive","Windows","OS / account","NTUSER\\Software\\Microsoft\\OneDrive\\Accounts\\*","UserEmail, UserFolder, ServiceEndpointUri (SharePoint tenant)","verified","RegRipper onedrive"],
+["OneDrive","macOS","Cloud client","~/Library/Group Containers/UBF8T346G9.OneDriveSyncClientSuite (or …StandaloneSuite)/OneDrive.noindex","Cached copies and File Provider sync metadata; DB file name not confirmed","snippet","Manual / mac_apt"],
+["Google Drive","Windows","Cloud client","%LocalAppData%\\Google\\DriveFS\\<account-id>\\metadata_sqlite_db, mirror_sqlite.db","Every synced item, trashed and deleted items, shared items, other devices; map each account ID to an email","verified","DriveFS Sleuth"],
+["Google Drive","macOS","Cloud client","~/Library/Application Support/Google/DriveFS/<account-id>/","Same databases as on Windows","snippet","DriveFS Sleuth"],
+["Dropbox","Windows","Cloud client","%LocalAppData%\\Dropbox\\info.json; instance1\\sync_history.db","Sync folder path; file actions with direction and time","verified","Plaso"],
+["Dropbox","Windows","Cloud client","*.dbx files + HKCU\\Software\\Dropbox\\ks / ks1","Encrypted legacy databases (DPAPI); whether sync_history.db is encrypted is disputed","snippet","dbx-keygen-windows (2012), dpapick3 (2022)"],
+["Dropbox","Both","Cloud client","nucleus.sqlite3, aggregation.dbx","Purpose in current clients is unknown","unverified","—"],
+["Box","Windows","Cloud client","%LocalAppData%\\Box\\Box\\ ; legacy %LocalAppData%\\Box Sync\\","Box Drive presence; the commonly cited sync.db / streemsfs.db names have no source","unverified","KapeFiles (collect only)"],
+["iCloud","macOS","Cloud client","~/Library/Application Support/CloudDocs/session/db/client.db, server.db","Uploaded files (client_uploads); device tables unconfirmed","snippet","mac_apt"],
+["iCloud","macOS","Cloud client","st_flags SF_DATALESS (0x40000000)","File evicted to the cloud: metadata present, content gone","verified","stat / custom script"],
+["iCloud","Windows","Cloud client","%UserProfile%\\iCloud Drive","Folder only; no source documents the metadata or registry keys","unverified","—"],
+["MEGA","Windows","Cloud client","%LocalAppData%\\Mega Limited\\MEGAsync\\","MEGA client presence and its databases","verified","Velociraptor MegaSync, Chainsaw rule"],
+["pCloud / Sync.com","Windows","Cloud client","KapeFiles pCloudDatabase target; Sensors 2025 study (Sync.com)","Client presence","snippet","KapeFiles (collect only)"],
+["Any on-demand provider","Windows","OS / account","HKLM\\…\\Explorer\\SyncRootManager\\<ProviderID>!<SID>!<AccountID>","Every sync provider per user and account; UserSyncRoots gives the folder on disk","verified","Registry Explorer, RegRipper"],
+["Any File Provider client","macOS","OS / account","~/Library/CloudStorage/<Vendor>-<account>","Every third-party sync root; migrated users may also have a legacy folder","verified","Manual"],
+["Microsoft / Entra","Windows","OS / account","HKLM\\SYSTEM\\…\\CloudDomainJoin\\JoinInfo\\<GUID>, TenantInfo","Work tenant ID and the email of the user who joined the device","verified","Registry Explorer"],
+["Microsoft accounts","Windows","OS / account","Credential Manager vaults; TokenBroker / AAD BrokerPlugin caches (.tbres)","Cloud tokens and account names (DPAPI-protected)","snippet","SharpDPAPI (live systems only)"],
+["Office 365","Windows","OS / account","NTUSER\\…\\Office\\16.0\\<app>\\User MRU\\LiveId_#### / AD_####","Recent files tied to a Microsoft or work account; whether URLs are stored is disputed","snippet","RegRipper"],
+["Apple ID / internet accounts","macOS","OS / account","~/Library/Accounts/Accounts4.sqlite","iCloud, Google, Exchange and other accounts","snippet","mac_apt INETACCOUNTS"],
+["Apple ID","macOS","OS / account","~/Library/Preferences/MobileMeAccounts.plist → Accounts:0:AccountID","Apple ID; the file can be missing even when the user is signed in","snippet","plutil / mac_apt"],
+["Google and web services","Both","Browser","Chrome/Edge profile: History, Network\\Cookies, Login Data, Preferences account_info","Visits to iCloud.com, Drive, Dropbox, WeTransfer, MEGA; readable usernames; signed-in Google accounts","verified","Hindsight, Plaso"],
+["Teams / Slack","Both","Browser","LevelDB / IndexedDB stores of Electron apps","Messages containing shared cloud links","snippet","ccl_chromium_reader"],
+["iPhone / iPad","Both","Device","MobileSync\\Backup\\<UDID>\\Info.plist (Win: %AppData%\\Apple Computer\\… or %UserProfile%\\Apple\\…; Mac: ~/Library/Application Support/MobileSync)","IMEI, ICCID, MEID, phone number, serial, device name, last backup date","verified","iLEAPP, mac_apt, iphone_backup_decrypt"],
+["iPhone / iPad","Both","Device","%ProgramData%\\Apple\\Lockdown ; /var/db/lockdown","Proves the device trusted this computer; limited use for acquisition after iOS 26.4","snippet","libimobiledevice, iLEAPP"],
+["USB storage","Windows","Device","USBSTOR Properties {83da6326-…} 0064 / 0066 / 0067","First install, last arrival and last removal times (FILETIME)","verified","RegRipper, Plaso, Dissect"],
+["Phones over MTP","Windows","Device","SYSTEM\\…\\Enum\\SWD\\WPDBUSENUM; SOFTWARE\\…\\Windows Portable Devices\\Devices","Phones that never appear in USBSTOR","snippet","Registry Explorer, RegRipper"],
+["USB devices","Windows","Device","Microsoft-Windows-Partition/Diagnostic event 1006","Serial, make, model, size; volume serial number can be carved","snippet","Plaso, Hayabusa"],
+["Bluetooth devices","Windows","Device","SYSTEM\\…\\BTHPORT\\Parameters\\Devices","Paired phones, watches and headsets","unverified","RegRipper bthport"],
+["Linked phone","Windows","Device","Microsoft.YourPhone_8wekyb3d8bbwe\\LocalCache\\phone.db, photos.db, settings.db","Texts from the last 30 days, 25 recent photos, contacts, installed apps (2019 schema)","snippet","KapeFiles (collect only)"],
+["Android","Both","Device","%UserProfile%\\.android\\adbkey(.pub)","Phones authorised for USB debugging; matches adb_keys on the phone","verified","ALEAPP (phone side)"],
+["Bluetooth / Find My","macOS","Device","com.apple.Bluetooth.plist; Find My caches","Paired devices; Find My caches are encrypted from macOS 14.4","unverified","mac_apt bluetooth, iDeviceInfo"]
+];
+const T=[
+["KapeFiles","Collector targets","MIT","2026-11-14","active","OneDrive, Dropbox, Google Drive, Box, MEGA, pCloud, Phone Link, iTunes backups, USB logs"],
+["UAC","Collector (macOS/Linux)","Apache-2.0","2026-09-09","slow","Box, Dropbox, Google Drive, iCloud, iTunes backups, USB"],
+["Velociraptor","Framework","AGPL-3.0","2026-12-03","active","MegaSync, MountPoints2, Shellbags, USB"],
+["Plaso","Timeline framework","Apache-2.0","2026-11-25","active","OneDrive logs, Dropbox sync_history, USBSTOR, iOS backups, lockdownd"],
+["Dissect","Framework","AGPL-3.0","2026-12-01","active","USB, shellbags, MRU (no cloud plugins)"],
+["Autopsy","GUI framework","Apache-2.0","2026-05-04","slow","Cloud storage file set, USB mapping, shellbags"],
+["mac_apt","macOS parser framework","MIT","2026-11-09","active","iCloud, iDevice backups and pairings, Internet Accounts, Bluetooth"],
+["macos-UnifiedLogs","Library (Rust)","Apache-2.0","2026-11-20","active","Unified log tracev3"],
+["RegRipper 3.0","Registry parser","MIT-style","2026-05-27","slow","onedrive, usbstor, usb, bthport, shellbags"],
+["OneDriveExplorer","Parser","MIT","2026-09-14","slow","OneDrive .dat, SyncEngine DBs, ODL logs"],
+["DriveFS Sleuth","Parser","EPL-2.0","2026-11-06","active","Google Drive for desktop"],
+["iLEAPP / ALEAPP / RLEAPP","Parsers","MIT","2026-12-02","active","iOS and Android apps, cloud apps, pairing records, provider returns"],
+["iphone_backup_decrypt","Decryptor","MIT","2026-11-29","active","Encrypted iOS backups"],
+["libimobiledevice","Library","LGPL-2.1 / GPL-2.0","2026-11-25","active","Live iOS devices, pairing records"],
+["MVT","Parser","MVT 1.1","2026-11-25","active","iOS backups"],
+["Hindsight","Browser parser","Apache-2.0","2026-12-01","active","Chromium history, cookies, logins"],
+["ccl_chromium_reader","Library","MIT-style","2026-11-27","active","LevelDB / IndexedDB, Teams, Slack"],
+["Hayabusa","Event-log triage","AGPL-3.0","2026-12-02","active","EVTX (rules repo not checked)"],
+["Chainsaw","Event-log triage","GPL-3.0 (unconfirmed)","2026-11-29","active","EVTX, MEGAsync MFT rule"],
+["Aftermath","macOS collector","MIT","2025-09-24","stale","General macOS triage"],
+["APOLLO","macOS/iOS patterns","Custom","2020-12-03","stale","KnowledgeC and other pattern-of-life databases"],
+["dpapick3 (fork)","DPAPI library","GPL-3.0","2022-05-25","stale","Dropbox .dbx decryption prerequisites"],
+["dbx-keygen-windows","Key derivation","—","2012-11-12","stale","Dropbox legacy keys"],
+["usbdeviceforensics","USB parser","None","2019-08-14","stale","USB history"]
+];
+const st={os:"all",cat:"all",q:""};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function draw(){
+  const q=st.q.toLowerCase();
+  const rows=M.filter(r=>(st.os==="all"||r[1]===st.os||r[1]==="Both")&&(st.cat==="all"||r[2]===st.cat)&&(!q||r.join(" ").toLowerCase().includes(q)));
+  document.getElementById("mk").innerHTML=rows.length?rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${r[1]}</td><td><code>${esc(r[3])}</code></td><td class="why">${esc(r[4])}</td><td><span class="pill ${r[5]}">${r[5]}</span></td><td>${esc(r[6])}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">No markers match. Clear the search or pick another filter.</td></tr>`;
+  document.getElementById("cnt").textContent=`${rows.length} of ${M.length} markers`;
+}
+document.getElementById("tl").innerHTML=T.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td>${t[1]}</td><td>${t[2]}</td><td><span class="pill ${t[4]}">${t[3]}</span></td><td class="why">${esc(t[5])}</td></tr>`).join("");
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  const f=b.dataset.f; st[f]=b.dataset.v;
+  document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));
+  draw();
+}));
+document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;draw()});
+draw();
+</script>
